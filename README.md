@@ -1,22 +1,72 @@
-# TC-S-Network-Shared
+# @tcs-network/shared
 
-Foundation package with database schemas and utilities
+TC-S Network Shared Database Schema and Type Definitions
 
-## Part of TC-S Network Platform
+## Overview
 
-This repository is part of the TC-S Network 14-repository microservices architecture. All services connect to a shared Supabase database and work together as a cohesive platform.
+This package provides the foundational database schema and TypeScript types used across all TC-S Network services. It includes comprehensive table definitions for:
 
-## Setup
+- User Management (users, profiles, members, wallets)
+- Solar Energy Tracking (solar clock, audit entries, regional data)
+- Content Management (artifacts, songs, play events)
+- Transactions & Entitlements
+- AI Interactions (Kid Solar sessions, UIM handshakes)
+- Geographic Analytics
+- And 24+ additional tables
+
+## Installation
 
 ```bash
+npm install @tcs-network/shared
+```
+
+## Usage
+
+```typescript
+import { db, users, insertUserSchema } from '@tcs-network/shared';
+
+// Query example
+const allUsers = await db.select().from(users);
+
+// Insert with validation
+const newUser = insertUserSchema.parse({
+  username: 'johndoe',
+  email: 'john@example.com'
+});
+
+await db.insert(users).values(newUser);
+```
+
+## Environment Variables
+
+Required:
+- `DATABASE_URL` - Neon/PostgreSQL connection string with WebSocket support
+
+Example:
+```
+DATABASE_URL=postgres://user:password@host/database?sslmode=require
+```
+
+## Dependencies
+
+- Drizzle ORM - Database toolkit
+- Neon Serverless - Serverless PostgreSQL driver
+- Zod - Schema validation
+- WebSocket support for real-time connections
+
+## Development
+
+```bash
+# Install dependencies
 npm install
+
+# Build
+npm run build
+
+# Watch mode
 npm run dev
 ```
 
-## Documentation
-
-See the main [TC-S Network documentation](https://github.com/tdfranklin101-ui/TC-S-Network-Shared) for complete setup instructions.
-
 ## License
 
-MIT © TC-S Network Foundation
+MIT License - TC-S Network Foundation

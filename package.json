@@ -1,0 +1,34 @@
+{
+  "name": "@tcs-network/shared",
+  "version": "1.0.0",
+  "description": "TC-S Network Shared Database Schema and Type Definitions",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "keywords": [
+    "tcs-network",
+    "drizzle-orm",
+    "database",
+    "schema"
+  ],
+  "author": "TC-S Network Foundation",
+  "license": "MIT",
+  "dependencies": {
+    "@neondatabase/serverless": "^0.9.0",
+    "drizzle-orm": "^0.30.0",
+    "drizzle-zod": "^0.5.1",
+    "pg": "^8.11.3",
+    "ws": "^8.16.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/pg": "^8.10.9",
+    "@types/ws": "^8.5.10",
+    "typescript": "^5.3.3"
+  }
+}
